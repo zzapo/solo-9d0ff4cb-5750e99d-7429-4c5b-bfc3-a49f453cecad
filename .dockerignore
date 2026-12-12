@@ -1,0 +1,13 @@
+.git
+.gitignore
+build/
+*.o
+*.obj
+*.tmp
+*.log
+tests/__pycache__/
+__pycache__/
+*.pyc
+.DS_Store
+README.md
+API.md

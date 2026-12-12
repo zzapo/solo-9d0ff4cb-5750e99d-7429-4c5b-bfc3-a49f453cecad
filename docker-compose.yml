@@ -1,0 +1,20 @@
+services:
+  rc-phase-scan:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: rc-phase-scan:1.0.0
+    container_name: rc-phase-scan
+    # Host port can be overridden with RC_HOST_PORT, e.g. RC_HOST_PORT=9090 docker compose up
+    ports:
+      - "${RC_HOST_PORT:-8080}:8080"
+    environment:
+      RC_PORT: "8080"
+    restart: unless-stopped
+    init: true
+    # The release solver process is a small native binary: measured peak RSS
+    # for a 65536-bit / 64-gear request is a few MiB, comfortably under 16 MiB.
+    # No memory limit is imposed here so the benchmark's own RSS probe sees the
+    # unconstrained process; see `make rss` / `rcscan stress`.
+    security_opt:
+      - no-new-privileges:true
